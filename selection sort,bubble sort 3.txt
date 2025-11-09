@@ -1,0 +1,91 @@
+#include <stdio.h>
+#include <stdlib.h> // For malloc and free
+// Function to swap two float numbers
+void swap(float *a, float *b) {
+    float temp = *a;
+    *a = *b;
+    *b = temp;
+}
+// Function to sort an array of float numbers using Selection Sort
+void selectionSort(float arr[], int n) {
+    int i, j, min_idx;
+    for (i = 0; i < n - 1; i++) {
+        min_idx = i;
+        for (j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        swap(&arr[min_idx], &arr[i]);
+    }
+}
+// Function to sort an array of float numbers using Bubble Sort
+void bubbleSort(float arr[], int n) {
+    int i, j;
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(&arr[j], &arr[j + 1]);
+            }
+        }
+    }
+}
+// Function to display the top five scores
+void displayTopFiveScores(float arr[], int n) {
+    printf("\nTop five scores:\n");
+    // Ensure we don't try to print more scores than available
+    int count = (n < 5) ? n : 5;
+    for (int i = n - 1; i >= n - count; i--) { // Display in descending order
+        printf("%.2f\n", arr[i]);
+    }
+}
+int main() {
+    int numStudents;
+    printf("Enter the number of students: ");
+    scanf("%d", &numStudents);
+    if (numStudents <= 0) {
+        printf("Number of students must be positive.\n");
+        return 1;
+    }
+    // Dynamically allocate memory for the array
+    float *percentages = (float *)malloc(numStudents * sizeof(float));
+    if (percentages == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+    printf("Enter the first year percentages for %d students:\n", numStudents);
+    for (int i = 0; i < numStudents; i++) {
+        printf("Student %d percentage: ", i + 1);
+        scanf("%f", &percentages[i]);
+    }
+    // Create a copy for Bubble Sort to demonstrate both
+    float *percentagesBubble = (float *)malloc(numStudents * sizeof(float));
+    if (percentagesBubble == NULL) {
+        printf("Memory allocation failed.\n");
+        free(percentages);
+        return 1;
+    }
+    for (int i = 0; i < numStudents; i++) {
+        percentagesBubble[i] = percentages[i];
+    }
+    printf("\n--- Sorting using Selection Sort ---\n");
+    selectionSort(percentages, numStudents);
+    printf("Percentages after Selection Sort (ascending):\n");
+    for (int i = 0; i < numStudents; i++) {
+        printf("%.2f ", percentages[i]);
+    }
+    printf("\n");
+    displayTopFiveScores(percentages, numStudents);
+    printf("\n--- Sorting using Bubble Sort ---\n");
+    bubbleSort(percentagesBubble, numStudents);
+    printf("Percentages after Bubble Sort (ascending):\n");
+    for (int i = 0; i < numStudents; i++) {
+        printf("%.2f ", percentagesBubble[i]);
+    }
+    printf("\n");
+    displayTopFiveScores(percentagesBubble, numStudents);
+    // Free allocated memory
+    free(percentages);
+    free(percentagesBubble);
+    return 0;
+}
